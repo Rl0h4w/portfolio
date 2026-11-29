@@ -1,6 +1,9 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { allPages, escapeHtml, publicBase, renderPage, resolvePage, routePath } from '../src/exhibit/pages.js';
+import { renderResume, resumePage } from './render-resume.mjs';
+
+const languages = ['en', 'ru'];
 
 function renderDocument(template, page, base) {
   const state = renderPage(page, base);
@@ -44,8 +47,8 @@ function renderDocument(template, page, base) {
 }
 
 function sitemap() {
-  const entries = allPages().filter(page => page.view !== 'work').map(page => {
-    const { canonical, alternates } = renderPage(page, '/me/');
+  const pages = allPages().filter(page => page.view !== 'work').map(page => renderPage(page, '/me/'));
+  const entries = [...pages, ...languages.map(resumePage)].map(({ canonical, alternates }) => {
     const links = alternates.map(alternate =>
       `    <xhtml:link rel="alternate" hreflang="${alternate.lang}" href="${alternate.url}" />`).join('\n');
     return `  <url>\n    <loc>${canonical}</loc>\n${links}\n  </url>`;
@@ -67,6 +70,12 @@ export default function prerenderPortfolio() {
         if (path === config.base + 'sitemap.xml') {
           response.setHeader('Content-Type', 'application/xml');
           response.end(sitemap());
+          return;
+        }
+        const resumeLang = languages.find(lang => path === routePath(config.base, lang, 'resume'));
+        if (resumeLang) {
+          response.setHeader('Content-Type', 'text/html; charset=utf-8');
+          response.end(renderResume(resumeLang, config.base));
           return;
         }
         const page = resolvePage(path, config.base);
@@ -91,6 +100,12 @@ export default function prerenderPortfolio() {
         const file = resolve(output, path);
         await mkdir(dirname(file), { recursive: true });
         await writeFile(file, renderDocument(templates[page.lang === 'ru' ? 1 : 0], page, config.base));
+      }
+      for (const lang of languages) {
+        const path = routePath('/', lang, 'resume').slice(1) + 'index.html';
+        const file = resolve(output, path);
+        await mkdir(dirname(file), { recursive: true });
+        await writeFile(file, renderResume(lang, config.base));
       }
       await writeFile(resolve(output, 'sitemap.xml'), sitemap());
       await writeFile(resolve(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${publicBase}sitemap.xml\n`);

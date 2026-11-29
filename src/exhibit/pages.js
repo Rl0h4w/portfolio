@@ -125,7 +125,8 @@ export function renderPage(page, base, galleryIndex = 0) {
       <div class="links"><a class="text-link" href="mailto:rlohaw@yandex.ru">${words.email} ↗</a>
       <a class="text-link" href="https://t.me/rlohaw" target="_blank" rel="noopener">Telegram ↗</a>
       <a class="text-link" href="https://github.com/Rl0h4w" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="text-link" download="Rostislav-Lokhov-CV.pdf" href="${base}${lang === 'ru' ? 'cv' : 'cv-en'}.pdf">${words.resume} ↓</a></div></article></div>`;
+      <a class="text-link" href="${routePath(base, lang, 'resume')}">${words.resume} ↗</a>
+      <a class="text-link" download="Rostislav-Lokhov-CV.pdf" href="${base}${lang === 'ru' ? 'cv' : 'cv-en'}.pdf">PDF ↓</a></div></article></div>`;
   }
   return {
     ...page, words, html, title, description,
