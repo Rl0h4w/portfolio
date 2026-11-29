@@ -8,6 +8,7 @@ export const copy = {
     name: 'Ростислав Лохов',
     role: 'Machine Learning / AI Engineer',
     description: 'Больше трёх лет в ML и AI. Проектирую платформы для ИИ-агентов и веду разработку бэкенда на Go и Python от архитектуры до запуска.',
+    resumeSummary: 'Больше трёх лет в ML и AI. Разрабатываю LLM-сервисы на Python и Go, внедряю RAG и оцениваю качество генерации. Веду проекты от постановки задачи со стейкхолдером до запуска и поддержки.',
     nav: ['Кейсы', 'Опыт', 'Контакты'],
     resume: 'Резюме',
     work: 'Смотреть кейсы',
@@ -22,8 +23,7 @@ export const copy = {
         org: 'Т-Банк', role: 'ML / AI Engineer', period: '2024 — настоящее время',
         text: 'Спроектировал архитектуру общебанковской платформы контекста, вёл DataKnowledge по всему стеку и сейчас отвечаю за бэкенд Copilot для коммерции. Также работал над Text2Segments и исследовал агентные рекомендации по товарному каталогу.',
         systems: [
-          'Кэшировал ответы LLM в Redis и переиспользовал их при высоком косинусном сходстве эмбеддингов запросов. Поставил фоновые экспорты в очередь Kafka, чтобы воркеры могли продолжать обработку после перезапуска.',
-          'Добавил метрики бизнес-операций в Prometheus и использовал Grafana для мониторинга микросервисов.',
+          'Реализовал семантический кэш ответов LLM на Redis и очередь фоновых экспортов на Kafka с возобновлением после перезапуска воркеров. Добавил метрики бизнес-операций в Prometheus и мониторинг в Grafana.',
         ],
       },
       { org: 'Лаборатория СПбГЭТУ «ЛЭТИ»', role: 'Research Engineer', period: '09.2023 — 08.2024', text: 'Вёл направление нейросетевого восстановления подводной съёмки. Сравнил шесть архитектур, внедрил выбранную модель в комплекс подводного мониторинга и передал решение заказчику.' },
@@ -60,7 +60,7 @@ export const copy = {
           ['Применение', 'Контекст для ответов ИИ-агентов'],
         ],
         domains: ['Архитектура ML-систем', 'Управление знаниями'],
-        resume: 'Спроектировал платформу контекста для ИИ-агентов нефинансовых сервисов. Знания из Confluence переводятся в логические схемы. Банк выбрал платформу целевым решением и адаптирует её для других доменов.',
+        resume: 'Спроектировал платформу контекста для ИИ-агентов. Документация Confluence преобразуется в логические схемы, которые поддерживают владельцы доменов. Банк выбрал платформу целевым решением.',
       },
       {
         id: 'commercial-copilot',
@@ -69,7 +69,7 @@ export const copy = {
         summary: 'Спроектировал бэкенд Copilot, в котором менеджер ведёт сделки по рекламе с помощью нескольких ИИ-агентов в одном интерфейсе. Отвечаю за технические решения и развитие бэкенда.',
         detail: 'Отвечаю за бэкенд целиком. Использую Go или Python в зависимости от задачи. Фронтенд разрабатываем с участием соседних команд.',
         domains: ['Go', 'Python', 'ИИ-агенты'],
-        resume: 'Отвечаю за весь бэкенд Copilot для рекламных сделок на Go и Python. Спроектировал архитектуру, которая объединяет несколько ИИ-агентов в одном интерфейсе.',
+        resume: 'Copilot для рекламных сделок. Спроектировал архитектуру и разрабатываю весь бэкенд на Go и Python. Менеджеры работают с несколькими ИИ-агентами в одном интерфейсе.',
       },
       {
         id: 'text-to-sql',
@@ -79,7 +79,7 @@ export const copy = {
         outcome: 'Запустил решение в продакшене. Проверял генерацию SQL на эталонном наборе задач от аналитиков с помощью exact match и LLM-as-a-judge.',
         detail: 'Для каждой группы пользователей домен был заранее задан. RAG подставлял схемы, термины и примеры запросов из этого домена. Senior Data Engineer наполнял витрины, а я отвечал за архитектуру и реализацию приложения по всему стеку. После запуска стажёры подключились к поддержке и обработке обратной связи, а менеджер помогал подключать бизнес-команды.',
         domains: ['RAG', 'Text-to-SQL', 'LLM Evaluation'],
-        resume: 'Самостоятельно довёл DataKnowledge, мультидоменный text-to-SQL, до продакшена. Вёл весь стек по квартальным целям стейкхолдера. Для каждой группы задал домен, использовал RAG для генерации SQL и проверял запросы через exact match и LLM-as-a-judge на эталонных задачах аналитиков.',
+        resume: 'Запустил DataKnowledge, мультидоменный text-to-SQL, в продакшене. Отвечал за весь стек приложения и планировал разработку по квартальным целям стейкхолдера. Реализовал RAG по схемам и примерам SQL, оценивал генерацию через exact match и LLM-as-a-judge на эталонных задачах аналитиков.',
       },
       {
         id: 'text-to-segments',
@@ -88,7 +88,6 @@ export const copy = {
         summary: 'Проработал архитектуру диалогового подбора сегментов. Пользователь описывал сегмент на естественном языке, а система формировала ответ с учётом истории чата.',
         detail: 'Запрос переводился в SQL. Результат передавался обратно в LLM вместе со всей историей диалога, а сформированный ответ отображался во фронтенде.',
         domains: ['LLM', 'SQL', 'Backend'],
-        resume: 'Спроектировал бэкенд Text2Segments. Запрос на естественном языке преобразовывался в SQL, а результат возвращался в LLM вместе с историей чата для ответа пользователю.',
       },
       {
         id: 'recommendations',
@@ -97,7 +96,6 @@ export const copy = {
         summary: 'Исследовал, как агенты могут подбирать товары под запросы с открытым намерением, например предложить подарки к Новому году.',
         detail: 'Разработал RAG над товарным каталогом, чтобы агент мог находить релевантные позиции и опираться на их данные при формировании рекомендаций.',
         domains: ['RAG', 'Товарный каталог', 'Рекомендации'],
-        resume: 'Исследовал агентные рекомендации для открытых покупательских запросов. Разработал RAG над каталогом для поиска и подбора товаров.',
       },
       {
         id: 'restoration',
@@ -131,6 +129,7 @@ export const copy = {
     name: 'Rostislav Lokhov',
     role: 'Machine Learning / AI Engineer',
     description: 'Over three years in ML and AI. I design platforms for AI agents and own backend delivery in Go and Python from architecture to launch.',
+    resumeSummary: 'Over three years in ML and AI. I build LLM services in Python and Go, implement RAG, and evaluate model outputs. I own projects from defining the problem with stakeholders through launch and support.',
     nav: ['Work', 'Experience', 'Contact'],
     resume: 'Résumé',
     work: 'Explore my work',
@@ -145,8 +144,7 @@ export const copy = {
         org: 'T-Bank', role: 'ML / AI Engineer', period: '2024 – Present',
         text: 'Designed the architecture for a bank-wide context platform, owned DataKnowledge across the stack, and now lead backend development for an advertising sales copilot. Also worked on Text2Segments and researched agent-based product recommendations.',
         systems: [
-          'Cached LLM responses in Redis and reused them for requests with high embedding cosine similarity. Queued background exports in Kafka so workers could resume processing after a restart.',
-          'Instrumented business operations with Prometheus metrics and used Grafana to monitor microservices.',
+          'Built a semantic cache for LLM responses in Redis and queued background exports in Kafka so workers could resume after a restart. Instrumented business operations with Prometheus and monitored services in Grafana.',
         ],
       },
       { org: 'ETU “LETI” Research Lab', role: 'Research Engineer', period: 'Sep 2023 – Aug 2024', text: 'Led work on deep learning for underwater image restoration. Compared six architectures, integrated the selected model into an underwater monitoring system, and handed it over to the client.' },
@@ -183,7 +181,7 @@ export const copy = {
           ['Use', 'Context for AI agent responses'],
         ],
         domains: ['ML systems architecture', 'Knowledge management'],
-        resume: 'Designed the architecture for an AI agent context platform for non-financial services. It turns Confluence knowledge into logical schemas maintained by designated context owners. The bank selected it as its standard solution and is adapting it for other domains.',
+        resume: 'Designed a context platform for AI agents that turns Confluence documentation into logical schemas maintained by domain owners. The bank selected it as its standard solution.',
       },
       {
         id: 'commercial-copilot',
@@ -192,7 +190,7 @@ export const copy = {
         summary: 'Designed the backend for a copilot that brings several AI agents into one interface for managing advertising deals. Own backend technical decisions and ongoing development.',
         detail: 'Own the backend and choose between Go and Python based on the task. Collaborate with neighboring teams on the frontend.',
         domains: ['Go', 'Python', 'AI agents'],
-        resume: 'Own the backend architecture and implementation in Go and Python for an advertising sales copilot. Work with partner teams on the frontend, which gives sales managers a single interface for several AI agents.',
+        resume: 'Designed and own the Go and Python backend for an advertising sales copilot. Sales managers interact with multiple AI agents through a single interface.',
       },
       {
         id: 'text-to-sql',
@@ -202,7 +200,7 @@ export const copy = {
         outcome: 'Shipped the product to production. Evaluated generated SQL with exact match and an LLM judge on a golden set of tasks curated by analysts.',
         detail: 'Each user group had a predefined domain. RAG supplied that domain’s schemas, terminology, and query examples. A senior data engineer populated the data marts, and I owned the application architecture and full-stack implementation. Interns later joined to handle support and feedback, and a manager helped onboard business teams.',
         domains: ['RAG', 'Text-to-SQL', 'LLM evaluation'],
-        resume: 'Shipped DataKnowledge, a multi-domain text-to-SQL product, and owned the full stack against quarterly stakeholder goals. Scoped each user group to a predefined domain, used RAG for SQL generation, and evaluated queries with exact match and an LLM judge on analyst-curated tasks.',
+        resume: 'Shipped DataKnowledge, a multi-domain text-to-SQL product. Owned the application across the stack and set priorities based on quarterly stakeholder goals. Built RAG over schemas and SQL examples, then evaluated generated queries with exact match and an LLM judge on analyst-curated tasks.',
       },
       {
         id: 'text-to-segments',
@@ -211,7 +209,6 @@ export const copy = {
         summary: 'Designed a conversational workflow for defining segments. Users described a segment in natural language, and the system generated a response using the conversation history.',
         detail: 'The system translated the request into SQL, passed the result and full conversation history back to the LLM, and displayed the generated response in the frontend.',
         domains: ['LLMs', 'SQL', 'Backend'],
-        resume: 'Designed the Text2Segments backend. The system converted natural-language requests into SQL and fed the result and chat history back into the LLM to generate the user-facing response.',
       },
       {
         id: 'recommendations',
@@ -220,7 +217,6 @@ export const copy = {
         summary: 'Researched how AI agents could recommend products for open-ended shopping requests, such as finding New Year’s gifts.',
         detail: 'Built RAG over the product catalog so an agent could retrieve relevant products and use catalog information to formulate recommendations.',
         domains: ['RAG', 'Product catalog', 'Recommendations'],
-        resume: 'Researched AI agent recommendations for open-ended shopping requests and built RAG over the product catalog to retrieve relevant items.',
       },
       {
         id: 'restoration',

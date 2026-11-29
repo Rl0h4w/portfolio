@@ -5,7 +5,8 @@ if (!(lang in copy)) throw new Error(`Unsupported language: ${lang}`);
 const t = copy[lang];
 const ru = lang === 'ru';
 const [bank, lab] = t.jobs;
-const bankProjects = t.projects.filter(project => project.resume);
+const bankProjects = ['commercial-copilot', 'text-to-sql', 'context']
+  .map(id => t.projects.find(project => project.id === id));
 const restoration = t.projects.find(project => project.id === 'restoration');
 
 const sections = [
@@ -45,8 +46,8 @@ const sections = [
 
 console.log(JSON.stringify({
   name: t.name,
-  role: t.role,
-  description: t.description,
+  role: `${t.role} · Middle+`,
+  description: t.resumeSummary,
   links: [
     { text: email, url: `mailto:${email}` },
     { text: ru ? 'Портфолио' : 'Portfolio', url: ru ? new URL('ru/', siteUrl).href : siteUrl },
