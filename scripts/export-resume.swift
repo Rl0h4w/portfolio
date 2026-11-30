@@ -95,19 +95,11 @@ for section in resume.sections {
 
     for entry in section.entries {
         if let title = entry.title {
-            let heading = attributed(title, size: 11, weight: .semibold, color: ink)
+            let heading = NSMutableAttributedString(attributedString: attributed(title, size: 11, weight: .semibold, color: ink))
             if let date = entry.date {
-                let dateLabel = attributed(date, size: 9.5, weight: .regular, color: muted)
-                let dateWidth = ceil(measure(dateLabel)) + 4
-                let top = cursor
-                paragraph(heading, w: width - dateWidth - 9, spacing: 2)
-                let afterHeading = cursor
-                cursor = top
-                paragraph(dateLabel, x: right - dateWidth, w: dateWidth, spacing: 2)
-                cursor = min(cursor, afterHeading)
-            } else {
-                paragraph(heading, spacing: 2)
+                heading.append(attributed("  ·  \(date)", size: 9.5, weight: .regular, color: muted))
             }
+            paragraph(heading, spacing: 2)
         }
         for bullet in entry.bullets ?? [] {
             let top = cursor

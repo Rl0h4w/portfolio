@@ -1,11 +1,11 @@
-import { copy, email, github, siteUrl, telegram } from './content.mjs';
+import { copy, email, github, siteUrl, targetRole, telegram, tenchat } from './content.mjs';
 
 export function resumeData(lang) {
   if (!Object.hasOwn(copy, lang)) throw new Error(`Unsupported language: ${lang}`);
   const t = copy[lang];
   const ru = lang === 'ru';
   const [bank, lab] = t.jobs;
-  const bankProjects = ['text-to-sql', 'commercial-copilot', 'context']
+  const bankProjects = ['commercial-copilot', 'text-to-sql', 'context']
     .map(id => t.projects.find(project => project.id === id));
   const restoration = t.projects.find(project => project.id === 'restoration');
 
@@ -26,14 +26,6 @@ export function resumeData(lang) {
       ],
     },
     {
-      heading: ru ? 'Образование' : 'Education',
-      entries: t.education.map(({ org, period, role }) => ({ title: org, date: period, lines: [role] })),
-    },
-    {
-      heading: t.awards,
-      entries: [{ lines: t.results.map(([title, description]) => `${title} · ${description}`) }],
-    },
-    {
       heading: t.skills,
       entries: [{
         lines: [
@@ -42,17 +34,26 @@ export function resumeData(lang) {
         ],
       }],
     },
+    {
+      heading: ru ? 'Образование' : 'Education',
+      entries: t.education.map(({ org, period, role }) => ({ title: org, date: period, lines: [role] })),
+    },
+    {
+      heading: t.awards,
+      entries: [{ lines: t.results.map(([title, description]) => `${title} · ${description}`) }],
+    },
   ];
 
   return {
     name: t.name,
-    role: `${t.role} · Middle+`,
+    role: `${ru ? 'Целевая позиция' : 'Target role'} — ${targetRole}`,
     description: t.resumeSummary,
     links: [
       { text: email, url: `mailto:${email}` },
       { text: ru ? 'Портфолио' : 'Portfolio', url: ru ? new URL('ru/', siteUrl).href : siteUrl },
       { text: 'GitHub', url: github },
       { text: 'Telegram', url: telegram },
+      { text: 'TenChat', url: tenchat },
     ],
     sections,
   };

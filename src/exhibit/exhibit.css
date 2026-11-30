@@ -123,6 +123,7 @@ body:is([data-view="case"],[data-view="profile"]) .exhibit {position:fixed}
 .lede {margin-top:25px;max-width:40ch;font-size:clamp(17px,1.4vw,24px);letter-spacing:-.025em;line-height:1.5}
 .outcome {margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line);max-width:48ch;font-size:clamp(14px,1.1vw,18px);line-height:1.58;color:var(--dim);letter-spacing:-.02em}
 .outcome strong {display:block;margin-bottom:6px;font-weight:560;color:var(--ink)}
+.profile-tools {margin-top:12px;max-width:48ch;font-size:clamp(14px,1.1vw,18px);line-height:1.58;color:var(--dim)}
 .text-link {display:inline-block;min-height:40px;padding:9px 0;font-size:14px;letter-spacing:-.025em;border-bottom:1px solid var(--line)}
 .text-link:hover {border-color:currentColor}
 .links {display:flex;gap:24px;flex-wrap:wrap;margin-top:27px}

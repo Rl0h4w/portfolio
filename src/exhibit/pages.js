@@ -1,31 +1,34 @@
 import { russianProjects, englishProjects } from './projects.js';
 
 export const publicBase = 'https://rlohaw.ru/me/';
+export const specialization = 'AI Engineer · LLM Agents / Python';
 export const wordsByLanguage = {
   ru: {
     name: 'Ростислав Лохов', profile: 'Профиль', work: 'Смотреть работы', open: 'О проекте',
     back: 'К работам', result: 'Результат', next: 'Следующая работа', previous: 'Предыдущая работа',
     browse: 'Листать работы', resume: 'Резюме', email: 'Почта', play: 'Включить движение',
     pause: 'Приостановить движение', sculpture: 'Оптическая скульптура',
-    bio: 'Проектирую платформы для ИИ-агентов в Т-Банке. Веду бэкенд на Go и Python от архитектуры до запуска.',
-    lab: 'До Т-Банка занимался восстановлением подводной съёмки в лаборатории ЛЭТИ.',
+    bio: 'С июля 2024 года разрабатываю LLM-сервисы в Т-Банке. Отвечаю за архитектуру и бэкенд Copilot на Python и Go. Через него менеджеры работают с несколькими агентами при ведении рекламных сделок.',
+    background: 'Запустил DataKnowledge с RAG по схемам и примерам SQL. На задачах аналитиков оценивал запросы с помощью exact match и LLM-as-a-judge.',
+    tools: 'Работаю с LangChain, LangGraph, n8n и MLflow. Настраивал CI/CD с нуля.',
     home: 'rlohaw — на главную', navigation: 'Основная навигация', projects: 'Работы',
     interactive: 'Интерактивная оптическая скульптура',
     interactionHelp: 'Потяните мышью или пальцем, чтобы повернуть скульптуру. С клавиатуры используйте стрелки.',
     hint: 'Потяните, чтобы повернуть',
-    description: 'Ростислав Лохов проектирует платформы для ИИ-агентов и разрабатывает бэкенд на Go и Python.'
+    description: 'Ростислав Лохов, AI Engineer в Т-Банке. Бэкенд для LLM-агентов на Python и Go, DataKnowledge в продакшене, RAG и оценка качества SQL.'
   },
   en: {
     name: 'Rostislav Lokhov', profile: 'Profile', work: 'Explore my work', open: 'View case',
     back: 'Back to work', result: 'Result', next: 'Next project', previous: 'Previous project',
     browse: 'Browse projects', resume: 'Résumé', email: 'Email', play: 'Enable motion',
     pause: 'Pause motion', sculpture: 'Optical sculpture',
-    bio: 'I design platforms for AI agents at T-Bank and lead backend development in Go and Python from architecture to launch.',
-    lab: 'Before T-Bank, I worked on underwater image restoration at the ETU LETI research lab.',
+    bio: 'I have built LLM services at T-Bank since July 2024. I own the architecture and the Python and Go backend for a copilot that gives sales managers access to several agents while managing advertising deals.',
+    background: 'I shipped DataKnowledge with RAG over schemas and SQL examples. I evaluated generated queries on analysts’ tasks using exact match and LLM-as-a-judge.',
+    tools: 'I work with LangChain, LangGraph, n8n and MLflow, and have set up CI/CD from scratch.',
     home: 'rlohaw — home', navigation: 'Main navigation', projects: 'Work',
     interactive: 'Interactive optical sculpture',
     interactionHelp: 'Drag to rotate the sculpture, or use the arrow keys.', hint: 'Drag to rotate',
-    description: 'Rostislav Lokhov builds AI agent platforms, LLM products, and Go and Python backends.'
+    description: 'Rostislav Lokhov, AI Engineer at T-Bank. Python and Go backends for LLM agents, production text-to-SQL, RAG and LLM evaluation.'
   }
 };
 
@@ -94,10 +97,10 @@ export function renderPage(page, base, galleryIndex = 0) {
   const canonical = routePath('/me/', lang, view === 'work' ? 'case' : view, slug);
   let title, description, html;
   if (view === 'home') {
-    title = words.name + ' · Machine Learning / AI Engineer';
+    title = words.name + ' · ' + specialization;
     description = words.description;
     html = `<section class="display-page"><div class="identity heading-reveal">
-      <p class="eyeline">Machine Learning / AI Engineer</p><h1 tabindex="-1">${words.name}</h1></div>
+      <p class="eyeline">${specialization}</p><h1 tabindex="-1">${words.name}</h1></div>
       ${action(words.work, routePath(base, lang, 'work', projects[0].slug))}</section>`;
   } else if (view === 'work') {
     title = project.title + ' · ' + words.name;
@@ -115,16 +118,18 @@ export function renderPage(page, base, galleryIndex = 0) {
     html = `<div class="reading"><article class="heading-reveal">
       <a class="back" href="${projectPath()}">← ${words.back}</a>
       <p class="eyeline">${project.area}</p><h1 tabindex="-1">${project.full}</h1>
-      <p class="lede">${project.summary}</p><p class="outcome"><strong>${words.result}</strong>${project.result}</p>
+      <p class="lede">${project.summary}</p><p class="outcome"><strong>${project.caption ?? words.result}</strong>${project.result}</p>
       <div class="links"><a class="text-link" href="${projectPath(1)}">${words.next} →</a></div></article></div>`;
   } else {
-    title = words.name + ' · ' + words.profile;
+    title = words.name + ' · ' + specialization + ' · ' + words.profile;
     description = words.description;
     html = `<div class="reading"><article class="profile-copy heading-reveal"><p class="eyeline">${words.profile}</p>
-      <h1 tabindex="-1">${words.name}</h1><p class="lede">${words.bio}</p><p class="outcome">${words.lab}</p>
+      <h1 tabindex="-1">${words.name}</h1><p class="lede">${words.bio}</p><p class="outcome">${words.background}</p>
+      <p class="profile-tools">${words.tools}</p>
       <div class="links"><a class="text-link" href="mailto:rlohaw@yandex.ru">${words.email} ↗</a>
       <a class="text-link" href="https://t.me/rlohaw" target="_blank" rel="noopener">Telegram ↗</a>
       <a class="text-link" href="https://github.com/Rl0h4w" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="text-link" href="https://tenchat.ru/Rlohaw" target="_blank" rel="noopener">TenChat ↗</a>
       <a class="text-link" href="${routePath(base, lang, 'resume')}">${words.resume} ↗</a>
       <a class="text-link" download="Rostislav-Lokhov-CV.pdf" href="${base}${lang === 'ru' ? 'cv' : 'cv-en'}.pdf">PDF ↓</a></div></article></div>`;
   }

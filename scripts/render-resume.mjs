@@ -1,4 +1,5 @@
 import { resumeData } from '../site/resume.mjs';
+import { copy, targetRole } from '../site/content.mjs';
 import { escapeHtml, publicBase, routePath } from '../src/exhibit/pages.js';
 
 export function resumePage(lang) {
@@ -13,9 +14,7 @@ export function renderResume(lang, base) {
   const ru = lang === 'ru';
   const { name, role, description, links, sections } = resumeData(lang);
   const { canonical, alternates } = resumePage(lang);
-  const title = ru
-    ? `${name} — Middle+ ML / AI Engineer · Резюме`
-    : `${name} — Middle+ ML / AI Engineer · Résumé`;
+  const title = `${name} — ${targetRole} · ${ru ? 'Резюме' : 'Résumé'}`;
   const otherLang = ru ? 'en' : 'ru';
   const pdf = base + (ru ? 'cv.pdf' : 'cv-en.pdf');
   const portfolio = routePath(base, lang);
@@ -32,10 +31,10 @@ export function renderResume(lang, base) {
       name,
       alternateName: ru ? 'Rostislav Lokhov' : 'Ростислав Лохов',
       url: new URL(routePath('/', lang).slice(1), publicBase).href,
-      jobTitle: 'Machine Learning / AI Engineer',
-      worksFor: { '@type': 'Organization', name: ru ? 'Т-Банк' : 'T-Bank' },
-      sameAs: [links.find(link => link.text === 'GitHub').url, 'https://tenchat.ru/Rlohaw'],
-      knowsAbout: ['Machine learning', 'AI agents', 'Large language models', 'RAG', 'Text-to-SQL', 'LLM evaluation', 'Python', 'Go', 'Computer vision'],
+      jobTitle: copy[lang].jobs[0].role,
+      worksFor: { '@type': 'Organization', name: copy[lang].jobs[0].org },
+      sameAs: links.filter(link => ['GitHub', 'TenChat'].includes(link.text)).map(link => link.url),
+      knowsAbout: ['LLM agents', 'Python', 'Go', 'RAG', 'Text-to-SQL', 'LLM evaluation', 'LangChain', 'LangGraph', 'n8n', 'MLflow', 'Apache Kafka', 'CI/CD', 'Computer vision'],
     },
   };
   const headingLinks = [
