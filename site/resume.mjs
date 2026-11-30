@@ -46,7 +46,7 @@ export function resumeData(lang) {
 
   return {
     name: t.name,
-    role: `${ru ? 'Целевая позиция' : 'Target role'} — ${targetRole}`,
+    role: targetRole,
     description: t.resumeSummary,
     links: [
       { text: email, url: `mailto:${email}` },
