@@ -52,7 +52,7 @@ a:focus-visible,button:focus-visible,.sculpture:focus-visible {outline:2px solid
 .nav-link {display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:470;letter-spacing:-.025em;padding:10px 0}
 .nav-link span {display:inline-block;transition:transform .25s}
 .nav-link:hover span {transform:translate(2px,-2px)}
-.nav-link:hover {text-decoration:underline;text-underline-offset:5px}
+.nav-link:hover,.nav-link[aria-current="page"] {text-decoration:underline;text-underline-offset:5px}
 .motion-toggle,.circle {width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:inline-grid;place-items:center;flex:none;transition:background-color .25s,color .25s,border-color .25s}
 .motion-toggle {width:36px;height:36px}
 .motion-toggle span {width:8px;height:10px;border-inline:2px solid currentColor}
@@ -89,7 +89,7 @@ body[data-palette="tide"] .ground {background:radial-gradient(ellipse closest-si
   min-height:max(560px,100svh);margin-top:calc(-1 * var(--mast-h));padding:var(--mast-h) var(--gutter) var(--bottom);
   display:flex;align-items:flex-end;justify-content:space-between;gap:36px;
 }
-.identity,.gallery-title {max-width:72%}
+.identity,.gallery-title {max-width:72%;min-width:0;overflow-wrap:anywhere}
 .eyeline {font-size:clamp(12px,1vw,15px);line-height:1.5;color:var(--dim);font-weight:450;letter-spacing:-.015em;margin:0 0 12px}
 h1,h2,p {margin:0}
 h1 {font-weight:445;letter-spacing:-.06em;line-height:1.045}
@@ -112,13 +112,13 @@ h1 {font-weight:445;letter-spacing:-.06em;line-height:1.045}
 .pager .circle {width:35px;height:35px}.pager .arr {width:11px}
 .pager .arr:after {width:6px;height:6px}
 .count {font-size:12px;font-weight:470;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
-body[data-view="case"] .sculpture,body[data-view="profile"] .sculpture {left:48%;right:1%;top:18svh;bottom:15svh}
-body:is([data-view="case"],[data-view="profile"]) .exhibit {position:fixed}
+body:is([data-view="case"],[data-view="profile"],[data-view="projects"]) .sculpture {left:48%;right:1%;top:18svh;bottom:15svh}
+body:is([data-view="case"],[data-view="profile"],[data-view="projects"]) .exhibit {position:fixed}
 .reading {position:relative;pointer-events:none;padding:clamp(70px,12svh,160px) var(--gutter) 75px;min-height:calc(100svh - var(--mast-h))}
 .reading article,.profile-copy {max-width:min(45vw,690px)}
 .back {display:inline-flex;gap:9px;align-items:center;color:var(--dim);font-size:13px;line-height:24px;margin-bottom:clamp(26px,4svh,48px)}
 .back:hover {color:var(--ink)}
-.reading h1 {font-size:clamp(50px,4.7vw,80px);line-height:1.04}
+.reading h1 {font-size:clamp(43px,4.7vw,80px);line-height:1.04;overflow-wrap:anywhere;text-wrap:balance}
 .reading .eyeline {margin:0 0 12px}
 .lede {margin-top:25px;max-width:40ch;font-size:clamp(17px,1.4vw,24px);letter-spacing:-.025em;line-height:1.5}
 .outcome {margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line);max-width:48ch;font-size:clamp(14px,1.1vw,18px);line-height:1.58;color:var(--dim);letter-spacing:-.02em}
@@ -127,6 +127,17 @@ body:is([data-view="case"],[data-view="profile"]) .exhibit {position:fixed}
 .text-link {display:inline-block;min-height:40px;padding:9px 0;font-size:14px;letter-spacing:-.025em;border-bottom:1px solid var(--line)}
 .text-link:hover {border-color:currentColor}
 .links {display:flex;gap:24px;flex-wrap:wrap;margin-top:27px}
+.project-index {padding-top:clamp(28px,5svh,78px)}
+.index-heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.index-heading .text-link {border:0;white-space:nowrap;color:var(--dim)}
+.index-heading .text-link:hover {color:var(--ink)}
+.project-list {margin:32px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+.project-list a {display:grid;grid-template-columns:2ch 1fr 22px;gap:clamp(12px,1.55vw,24px);align-items:center;padding:18px 4px 18px 0;border-top:1px solid var(--line)}
+.project-name {font-size:clamp(20px,1.8vw,30px);line-height:1.16;font-weight:470;letter-spacing:-.04em}
+.project-name span {display:block;margin-top:5px;font-size:clamp(13px,1.03vw,17px);line-height:1.45;color:var(--dim);font-weight:400;letter-spacing:-.015em}
+.project-list .arr {justify-self:end;transition:transform .25s}
+.project-list a:is(:hover,:focus-visible) .arr {transform:translateX(4px)}
+.project-list a:is(:hover,:focus-visible) .count {color:var(--ink)}
 @media (min-aspect-ratio: 23/10) and (min-width:821px) {
   .sculpture {inset:var(--mast-h) 5% 110px}
   .display-page {--bottom:24px}
@@ -140,7 +151,7 @@ body:is([data-view="case"],[data-view="profile"]) .exhibit {position:fixed}
   :root {--gutter:23px;--mast-h:68px;--bottom:max(30px,env(safe-area-inset-bottom))}
   .exhibit {min-height:550px}
   .display-page {min-height:max(550px,100svh)}
-  .mast nav {gap:16px}.signature {font-size:21px;gap:7px}
+  .mast nav {gap:clamp(10px,2.7vw,16px)}.signature {font-size:21px;gap:7px}
   .motion-toggle {width:34px;height:34px}
   .sculpture {left:0;right:0;top:calc(var(--mast-h) + 6px);bottom:clamp(178px,24svh,218px)}
   .ground {width:62%;height:7%}
@@ -155,15 +166,36 @@ body:is([data-view="case"],[data-view="profile"]) .exhibit {position:fixed}
   .gallery-controls {width:100%;justify-content:space-between;flex-direction:row-reverse;gap:10px}
   .pager {gap:6px}
   .hint {bottom:0;font-size:10px}
-  body:is([data-view="case"],[data-view="profile"]) .exhibit {position:absolute;height:clamp(240px,36svh,365px);min-height:0;top:var(--mast-h)}
-  body:is([data-view="case"],[data-view="profile"]) .sculpture {inset:0 3% 5px;touch-action:pan-y}
-  body:is([data-view="case"],[data-view="profile"]) .hint {display:none}
+  body:is([data-view="case"],[data-view="profile"],[data-view="projects"]) .exhibit {position:absolute;height:clamp(240px,36svh,365px);min-height:0;top:var(--mast-h)}
+  body:is([data-view="case"],[data-view="profile"],[data-view="projects"]) .sculpture {inset:0 3% 5px;touch-action:pan-y}
+  body:is([data-view="case"],[data-view="profile"],[data-view="projects"]) .hint {display:none}
   .reading {padding:calc(clamp(240px,36svh,365px) + 18px) var(--gutter) 45px}
   .reading article,.profile-copy {max-width:100%}
   .reading .back {margin-bottom:19px}
   .reading h1 {font-size:clamp(41px,9.5vw,65px)}
   .lede {margin-top:17px;font-size:17px;line-height:1.5}
   .outcome {margin-top:20px;padding-top:15px}
+  body[data-view="projects"] .exhibit {height:clamp(155px,24svh,230px)}
+  .reading.project-index {padding-top:calc(clamp(155px,24svh,230px) + 10px)}
+  .project-list {margin-top:22px}
+  .project-list a {padding-block:15px;gap:12px}
+  .project-name {font-size:20px}
+}
+@media (max-width:490px) {
+  .signature span:last-child,.nav-link span {display:none}
+  .mast nav {gap:clamp(10px,3.8vw,16px)}
+  .nav-link {font-size:13px}
+}
+@media (max-width:370px) {
+  :root {--gutter:16px}
+  .mast nav {gap:10px}
+  .nav-link {font-size:12px}
+  .motion-toggle {width:31px;height:31px}
+  .gallery-title h1,.identity h1 {font-size:34px}
+  .reading h1 {font-size:36px}
+  .gallery-controls {gap:6px}
+  .pager {gap:3px}
+  .action {gap:7px;font-size:14px}
 }
 @media (max-height:630px) and (min-width:701px) {
   .sculpture {top:56px;bottom:104px}

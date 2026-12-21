@@ -245,7 +245,8 @@ export function createOptic(stage, getPoster, initialMode, staticLabel) {
     const t=progress*progress*(3-2*progress);
     const material=source.map((w,i)=>w*(1-t)+target[i]*t);
     const span=Math.min(cssWidth,cssHeight);
-    const scale=(cssWidth<550?.595:.665)*(1-.24*pressure);
+    // The knot extends farther vertically than the other sculptures.
+    const scale = (cssWidth < 550 ? .595 : .665 - .055 * material[3]) * (1 - .24 * pressure);
     gl.viewport(0,0,canvas.width,canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.useProgram(program);

@@ -10,7 +10,7 @@ export const copy = {
     name: 'Ростислав Лохов',
     role: 'Machine Learning / AI Engineer',
     description: 'Разрабатываю LLM-агентов и бэкенд на Python и Go в Т-Банке. Запустил DataKnowledge, построил RAG и проверял качество SQL на задачах аналитиков.',
-    resumeSummary: 'Больше трёх лет в ML и AI. В Т-Банке отвечаю за бэкенд Copilot для рекламных сделок. До этого самостоятельно довёл DataKnowledge от квартальной цели заказчика до сервиса, в котором аналитики получают данные по вопросу на естественном языке.',
+    resumeSummary: 'Больше трёх лет в ML и AI. В Т-Банке отвечаю за архитектуру и бэкенд Copilot для рекламных сделок. Руководил работой двух младших разработчиков. Большинство проектов передал на поддержку другим командам.',
     nav: ['Кейсы', 'Опыт', 'Контакты'],
     resume: 'Резюме',
     work: 'Смотреть кейсы',
@@ -23,7 +23,7 @@ export const copy = {
     jobs: [
       {
         org: 'Т-Банк', role: 'ML / AI Engineer', period: '07.2024 — настоящее время',
-        text: 'Спроектировал архитектуру общебанковской платформы контекста, вёл DataKnowledge по всему стеку и сейчас отвечаю за бэкенд Copilot для коммерции. Также работал над Text2Segments и исследовал агентные рекомендации по товарному каталогу.',
+        text: 'Запустил Text2Segments, DataKnowledge и подбор товаров по запросу. Разработал эталонное решение для хранения витрин контекста. Сейчас отвечаю за бэкенд Copilot.',
         systems: [
           'Реализовал семантический кэш ответов LLM в Redis и очередь экспортов на Kafka. Воркеры возобновляли обработку после перезапуска. Добавил метрики бизнес-операций в Prometheus и мониторинг микросервисов в Grafana.',
         ],
@@ -37,13 +37,13 @@ export const copy = {
     awards: 'Достижения',
     results: [
       ['BestHack 2025', 'Абсолютный победитель олимпиады МГТУ им. Баумана'],
-      ['AIDAO 2024', 'Финалист, 12-е место из 480+ команд'],
+      ['AIDAO 2024', 'Руководитель команды, 12-е место'],
     ],
     skills: 'Технические навыки',
     skillsList: [
       ['Агенты и RAG', 'LangChain, LangGraph, n8n, эмбеддинги, векторный поиск, text-to-SQL'],
       ['Оценка качества LLM', 'Эталонные наборы, exact match, LLM-as-a-judge, MLflow'],
-      ['Бэкенд', 'Python, Go, SQL, Apache Kafka, Redis. Знаком с устройством высоконагруженных Go-сервисов'],
+      ['Бэкенд', 'Python, Go, SQL, Apache Kafka, Redis. Проектирование сервисов на Go'],
       ['Инфраструктура', 'Настраивал CI/CD с нуля. Docker, Prometheus, Grafana, Git, Linux'],
       ['AI-инструменты разработки', 'Cursor, Codex, Claude, Antigravity, OpenCode'],
       ['Машинное обучение', 'PyTorch, TensorFlow, OpenCV, scikit-learn'],
@@ -65,7 +65,7 @@ export const copy = {
           ['Применение', 'Контекст для ответов ИИ-агентов'],
         ],
         domains: ['Архитектура ML-систем', 'Управление знаниями'],
-        resume: 'Спроектировал платформу контекста для LLM-агентов. Владельцы доменов поддерживают правила из Confluence в виде логических схем. Банк выбрал эту архитектуру для других доменов.',
+        resume: 'Банк выбрал мой способ хранения витрин контекста для ИИ-агентов как эталонный.',
       },
       {
         id: 'commercial-copilot',
@@ -74,7 +74,7 @@ export const copy = {
         summary: 'Спроектировал бэкенд Copilot, в котором менеджер ведёт сделки по рекламе с помощью нескольких ИИ-агентов в одном интерфейсе. Отвечаю за технические решения и развитие бэкенда.',
         detail: 'Отвечаю за бэкенд целиком. Использую Go или Python в зависимости от задачи. Фронтенд разрабатываем с участием соседних команд.',
         domains: ['Go', 'Python', 'ИИ-агенты'],
-        resume: 'Спроектировал архитектуру Copilot и разрабатываю весь бэкенд на Python и Go. Несколько LLM-агентов помогают менеджеру вести рекламные сделки в одном интерфейсе.',
+        resume: 'Объединил подбор аудитории и медиапланирование в Copilot. Связал расчёт охвата и бюджета с точным составом аудитории, которую выбрал менеджер.',
       },
       {
         id: 'text-to-sql',
@@ -84,13 +84,13 @@ export const copy = {
         outcome: 'Запустил решение в продакшене. Проверял генерацию SQL на эталонном наборе задач от аналитиков с помощью exact match и LLM-as-a-judge.',
         detail: 'Для каждой группы пользователей домен был заранее задан. RAG подставлял схемы, термины и примеры запросов из этого домена. Senior Data Engineer наполнял витрины, а я отвечал за архитектуру и реализацию приложения по всему стеку. После запуска стажёры подключились к поддержке и обработке обратной связи, а менеджер помогал подключать бизнес-команды.',
         domains: ['RAG', 'Text-to-SQL', 'LLM Evaluation'],
-        resume: 'Запустил DataKnowledge в продакшене. Реализовал RAG по схемам, терминам и примерам SQL для каждого домена. Оценивал сгенерированные запросы на эталонных задачах аналитиков двумя методами — exact match и LLM-as-a-judge.',
+        resume: 'Запустил DataKnowledge с общим ядром на Go и RAG по схемам и примерам SQL. Оценивал ответы на эталонных задачах аналитиков с помощью LLM-судьи.',
       },
       {
         id: 'text-to-segments',
         area: 'Т-Банк / Backend и LLM',
         title: 'Text2Segments',
-        summary: 'Проработал архитектуру диалогового подбора сегментов. Пользователь описывал сегмент на естественном языке, а система формировала ответ с учётом истории чата.',
+        summary: 'Запустил Text2Segments для самостоятельного подбора рекламных аудиторий без SQL.',
         detail: 'Запрос переводился в SQL. Результат передавался обратно в LLM вместе со всей историей диалога, а сформированный ответ отображался во фронтенде.',
         domains: ['LLM', 'SQL', 'Backend'],
       },
@@ -98,7 +98,7 @@ export const copy = {
         id: 'recommendations',
         area: 'Т-Банк / Рекомендации',
         title: 'Рекомендации товаров через ИИ-агентов',
-        summary: 'Исследовал, как агенты могут подбирать товары под запросы с открытым намерением, например предложить подарки к Новому году.',
+        summary: 'Разработал подбор товаров по запросу в чате. Банк внедрил решение в продакшен.',
         detail: 'Разработал RAG над товарным каталогом, чтобы агент мог находить релевантные позиции и опираться на их данные при формировании рекомендаций.',
         domains: ['RAG', 'Товарный каталог', 'Рекомендации'],
       },
@@ -134,7 +134,7 @@ export const copy = {
     name: 'Rostislav Lokhov',
     role: 'Machine Learning / AI Engineer',
     description: 'I build LLM agents and Python and Go backends at T-Bank. I shipped DataKnowledge, built its RAG pipeline and evaluated generated SQL on analysts’ reference tasks.',
-    resumeSummary: 'Over three years in ML and AI. I own the backend for T-Bank’s advertising sales copilot. Previously, I took DataKnowledge from a stakeholder’s quarterly goal to a production service that lets analysts query data in plain language.',
+    resumeSummary: 'Over three years in ML and AI. I lead architecture and backend development for T-Bank’s advertising copilot. I’ve supervised two junior developers and handed most of my projects over to other teams for ongoing support.',
     nav: ['Work', 'Experience', 'Contact'],
     resume: 'Résumé',
     work: 'Explore my work',
@@ -147,7 +147,7 @@ export const copy = {
     jobs: [
       {
         org: 'T-Bank', role: 'ML / AI Engineer', period: 'Jul 2024 – Present',
-        text: 'Designed the architecture for a bank-wide context platform, owned DataKnowledge across the stack, and now lead backend development for an advertising sales copilot. Also worked on Text2Segments and researched agent-based product recommendations.',
+        text: 'I launched Text2Segments, DataKnowledge and a product recommendation system. I designed the bank’s reference solution for agent context storage and now lead backend development for the advertising copilot.',
         systems: [
           'Built a Redis semantic cache for LLM responses and a Kafka export queue that let workers resume after restarts. Instrumented business operations with Prometheus and monitored microservices in Grafana.',
         ],
@@ -161,13 +161,13 @@ export const copy = {
     awards: 'Recognition',
     results: [
       ['BestHack 2025', 'Overall winner of the Bauman Moscow State Technical University competition'],
-      ['AIDAO 2024', 'Finalist, ranked 12th out of 480+ teams'],
+      ['AIDAO 2024', 'Team lead, 12th place'],
     ],
     skills: 'Technical skills',
     skillsList: [
       ['Agents and RAG', 'LangChain, LangGraph, n8n, embeddings, vector search, text-to-SQL'],
       ['LLM evaluation', 'Reference datasets, exact match, LLM-as-a-judge, MLflow'],
-      ['Backend', 'Python, Go, SQL, Apache Kafka, Redis. Familiar with high-load Go backend design'],
+      ['Backend', 'Python, Go, SQL, Apache Kafka, Redis. Backend service design'],
       ['Infrastructure', 'Set up CI/CD from scratch. Docker, Prometheus, Grafana, Git, Linux'],
       ['AI development tools', 'Cursor, Codex, Claude, Antigravity, OpenCode'],
       ['Machine learning', 'PyTorch, TensorFlow, OpenCV, scikit-learn'],
@@ -189,7 +189,7 @@ export const copy = {
           ['Use', 'Context for AI agent responses'],
         ],
         domains: ['ML systems architecture', 'Knowledge management'],
-        resume: 'Designed a context platform for LLM agents. Domain owners maintain rules from Confluence as logical schemas. The bank adopted the architecture as its standard for other domains.',
+        resume: 'Designed T-Bank’s reference architecture for storing curated AI agent context.',
       },
       {
         id: 'commercial-copilot',
@@ -198,7 +198,7 @@ export const copy = {
         summary: 'Designed the backend for a copilot that brings several AI agents into one interface for managing advertising deals. Own backend technical decisions and ongoing development.',
         detail: 'Own the backend and choose between Go and Python based on the task. Collaborate with neighboring teams on the frontend.',
         domains: ['Go', 'Python', 'AI agents'],
-        resume: 'Designed and own the Python and Go backend for an advertising sales copilot. Sales managers work with several LLM agents in one interface to manage advertising deals.',
+        resume: 'Combined audience selection and media planning in the copilot. Tied reach and cost forecasts to the exact audience a sales manager selected.',
       },
       {
         id: 'text-to-sql',
@@ -208,13 +208,13 @@ export const copy = {
         outcome: 'Shipped the product to production. Evaluated generated SQL with exact match and an LLM judge on a golden set of tasks curated by analysts.',
         detail: 'Each user group had a predefined domain. RAG supplied that domain’s schemas, terminology, and query examples. A senior data engineer populated the data marts, and I owned the application architecture and full-stack implementation. Interns later joined to handle support and feedback, and a manager helped onboard business teams.',
         domains: ['RAG', 'Text-to-SQL', 'LLM evaluation'],
-        resume: 'Shipped DataKnowledge to production. Built RAG over each domain’s schemas, terminology and SQL examples. Evaluated generated queries on analysts’ reference tasks using exact match and LLM-as-a-judge.',
+        resume: 'Designed and shipped DataKnowledge with a shared Go core. Built RAG over table schemas and SQL examples. Evaluated generated SQL using analysts’ reference tasks and an LLM judge.',
       },
       {
         id: 'text-to-segments',
         area: 'T-Bank / Backend and LLMs',
         title: 'Text2Segments',
-        summary: 'Designed a conversational workflow for defining segments. Users described a segment in natural language, and the system generated a response using the conversation history.',
+        summary: 'Launched Text2Segments so sales managers can build audiences in chat without writing SQL.',
         detail: 'The system translated the request into SQL, passed the result and full conversation history back to the LLM, and displayed the generated response in the frontend.',
         domains: ['LLMs', 'SQL', 'Backend'],
       },
@@ -222,7 +222,7 @@ export const copy = {
         id: 'recommendations',
         area: 'T-Bank / Recommendations',
         title: 'Product recommendations with AI agents',
-        summary: 'Researched how AI agents could recommend products for open-ended shopping requests, such as finding New Year’s gifts.',
+        summary: 'Built the natural language product recommendation system that T-Bank put into production.',
         detail: 'Built RAG over the product catalog so an agent could retrieve relevant products and use catalog information to formulate recommendations.',
         domains: ['RAG', 'Product catalog', 'Recommendations'],
       },

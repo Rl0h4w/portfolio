@@ -5,13 +5,14 @@ export const specialization = 'AI Engineer · LLM Agents / Python';
 export const wordsByLanguage = {
   ru: {
     name: 'Ростислав Лохов', profile: 'Профиль', work: 'Смотреть работы', open: 'О проекте',
-    back: 'К работам', result: 'Результат', next: 'Следующая работа', previous: 'Предыдущая работа',
+    back: 'К галерее', result: 'Результат', next: 'Следующая работа', previous: 'Предыдущая работа',
     browse: 'Листать работы', resume: 'Резюме', email: 'Почта', play: 'Включить движение',
     pause: 'Приостановить движение', sculpture: 'Оптическая скульптура',
-    bio: 'С июля 2024 года разрабатываю LLM-сервисы в Т-Банке. Отвечаю за архитектуру и бэкенд Copilot на Python и Go. Через него менеджеры работают с несколькими агентами при ведении рекламных сделок.',
-    background: 'Запустил DataKnowledge с RAG по схемам и примерам SQL. На задачах аналитиков оценивал запросы с помощью exact match и LLM-as-a-judge.',
-    tools: 'Работаю с LangChain, LangGraph, n8n и MLflow. Настраивал CI/CD с нуля.',
-    home: 'rlohaw — на главную', navigation: 'Основная навигация', projects: 'Работы',
+    bio: 'С июля 2024 года разрабатываю ИИ-сервисы в Т-Банке. Сейчас отвечаю за архитектуру и бэкенд Copilot, в котором менеджеры подбирают аудиторию и планируют рекламные кампании.',
+    background: 'Запустил Text2Segments, DataKnowledge и систему товарных рекомендаций. Моё решение стало в банке эталоном хранения витрин контекста. Большинство проектов я уже передал на поддержку другим командам.',
+    tools: 'В ЛЭТИ занимался восстановлением подводной съёмки. С напарником победил на BestHack, а на AIDAO руководил командой, которая заняла 12-е место.',
+    home: 'rlohaw — на главную', navigation: 'Основная навигация', projects: 'Проекты', gallery: 'Галерея',
+    indexDescription: 'Проекты Ростислава Лохова в Т-Банке и ЛЭТИ, решения для AIDAO и BestHack. Задачи, личный вклад и результаты.',
     interactive: 'Интерактивная оптическая скульптура',
     interactionHelp: 'Потяните мышью или пальцем, чтобы повернуть скульптуру. С клавиатуры используйте стрелки.',
     hint: 'Потяните, чтобы повернуть',
@@ -19,13 +20,14 @@ export const wordsByLanguage = {
   },
   en: {
     name: 'Rostislav Lokhov', profile: 'Profile', work: 'Explore my work', open: 'View case',
-    back: 'Back to work', result: 'Result', next: 'Next project', previous: 'Previous project',
+    back: 'Back to gallery', result: 'Result', next: 'Next project', previous: 'Previous project',
     browse: 'Browse projects', resume: 'Résumé', email: 'Email', play: 'Enable motion',
     pause: 'Pause motion', sculpture: 'Optical sculpture',
-    bio: 'I have built LLM services at T-Bank since July 2024. I own the architecture and the Python and Go backend for a copilot that gives sales managers access to several agents while managing advertising deals.',
-    background: 'I shipped DataKnowledge with RAG over schemas and SQL examples. I evaluated generated queries on analysts’ tasks using exact match and LLM-as-a-judge.',
-    tools: 'I work with LangChain, LangGraph, n8n and MLflow, and have set up CI/CD from scratch.',
-    home: 'rlohaw — home', navigation: 'Main navigation', projects: 'Work',
+    bio: 'I’ve built AI services at T-Bank since July 2024. I lead architecture and backend development for a copilot that helps sales teams select audiences and plan advertising campaigns.',
+    background: 'I shipped Text2Segments, DataKnowledge and a product recommendation system. T-Bank adopted my design as its reference for storing agent context. I’ve handed most of these projects over to other teams for ongoing support.',
+    tools: 'I worked on underwater image restoration at LETI. A teammate and I won BestHack, and I led the team that placed 12th at AIDAO.',
+    home: 'rlohaw — home', navigation: 'Main navigation', projects: 'Projects', gallery: 'Gallery',
+    indexDescription: 'Rostislav Lokhov’s work at T-Bank and LETI, plus AIDAO and BestHack entries. Each project includes my contribution and its outcome.',
     interactive: 'Interactive optical sculpture',
     interactionHelp: 'Drag to rotate the sculpture, or use the arrow keys.', hint: 'Drag to rotate',
     description: 'Rostislav Lokhov, AI Engineer at T-Bank. Python and Go backends for LLM agents, production text-to-SQL, RAG and LLM evaluation.'
@@ -45,7 +47,7 @@ export function resolvePage(pathname, base) {
   const view = parts.shift() || 'home';
   const slug = parts.shift() || '';
   if (parts.length) return null;
-  if (['home', 'profile'].includes(view) && !slug) return { lang, view, slug };
+  if (['home', 'profile', 'projects'].includes(view) && !slug) return { lang, view, slug };
   if (['work', 'case'].includes(view) && russianProjects.some(project => project.slug === slug)) {
     return { lang, view, slug };
   }
@@ -60,7 +62,7 @@ export function legacyPage(hash, lang) {
   if (['profile', 'about', 'experience', 'skills', 'contact'].includes(section)) {
     return { lang, view: 'profile', slug: '' };
   }
-  if (section === 'projects') return { lang, view: 'work', slug: russianProjects[0].slug };
+  if (section === 'projects') return { lang, view: 'projects', slug: '' };
   return { lang, view: 'home', slug: '' };
 }
 
@@ -68,6 +70,7 @@ export function allPages() {
   return ['en', 'ru'].flatMap(lang => [
     { lang, view: 'home', slug: '' },
     { lang, view: 'profile', slug: '' },
+    { lang, view: 'projects', slug: '' },
     ...russianProjects.flatMap(project => ['work', 'case'].map(view => ({ lang, view, slug: project.slug })))
   ]);
 }
@@ -102,11 +105,23 @@ export function renderPage(page, base, galleryIndex = 0) {
     html = `<section class="display-page"><div class="identity heading-reveal">
       <p class="eyeline">${specialization}</p><h1 tabindex="-1">${words.name}</h1></div>
       ${action(words.work, routePath(base, lang, 'work', projects[0].slug))}</section>`;
+  } else if (view === 'projects') {
+    title = words.projects + ' · ' + words.name;
+    description = words.indexDescription;
+    const items = projects.map((item, i) => `<li><a href="${routePath(base, lang, 'case', item.slug)}">
+      <span class="count" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+      <span class="project-name">${escapeHtml(item.title)}<span>${escapeHtml(item.highlight)}</span></span>
+      <span class="arr" aria-hidden="true"></span>
+    </a></li>`).join('');
+    html = `<div class="reading project-index"><article class="heading-reveal">
+      <div class="index-heading"><h1 tabindex="-1">${words.projects}</h1>
+      <a class="text-link" href="${projectPath()}">${words.gallery} →</a></div>
+      <ol class="project-list">${items}</ol></article></div>`;
   } else if (view === 'work') {
     title = project.title + ' · ' + words.name;
     description = project.summary;
     html = `<section class="display-page"><div class="gallery-title heading-reveal">
-      <p class="eyeline">${project.area}</p><h1 tabindex="-1">${project.title}</h1></div>
+      <p class="eyeline">${escapeHtml(project.area)}</p><h1 tabindex="-1">${escapeHtml(project.title)}</h1></div>
       <div class="gallery-controls control-reveal"><nav class="pager" aria-label="${words.browse}">
       <a class="prev" href="${projectPath(-1)}" aria-label="${words.previous}">${arrow}</a>
       <span class="count">${index + 1} / ${projects.length}</span>
@@ -117,9 +132,10 @@ export function renderPage(page, base, galleryIndex = 0) {
     description = project.summary;
     html = `<div class="reading"><article class="heading-reveal">
       <a class="back" href="${projectPath()}">← ${words.back}</a>
-      <p class="eyeline">${project.area}</p><h1 tabindex="-1">${project.full}</h1>
-      <p class="lede">${project.summary}</p><p class="outcome"><strong>${project.caption ?? words.result}</strong>${project.result}</p>
-      <div class="links"><a class="text-link" href="${projectPath(1)}">${words.next} →</a></div></article></div>`;
+      <p class="eyeline">${escapeHtml(project.area)}</p><h1 tabindex="-1">${escapeHtml(project.full)}</h1>
+      <p class="lede">${escapeHtml(project.summary)}</p><p class="outcome"><strong>${words.result}</strong>${escapeHtml(project.result)}</p>
+      <div class="links"><a class="text-link" href="${routePath(base, lang, 'projects')}">${words.projects}</a>
+      <a class="text-link" href="${projectPath(1, 'case')}">${words.next} →</a></div></article></div>`;
   } else {
     title = words.name + ' · ' + specialization + ' · ' + words.profile;
     description = words.description;
@@ -137,7 +153,7 @@ export function renderPage(page, base, galleryIndex = 0) {
     ...page, words, html, title, description,
     shape: isWork ? project.shape : 0, palette: isWork ? project.palette : 'pearl',
     canonical: 'https://rlohaw.ru' + canonical,
-    workPath: projectPath(), homePath: routePath(base, lang), profilePath: routePath(base, lang, 'profile'),
+    projectsPath: routePath(base, lang, 'projects'), homePath: routePath(base, lang), profilePath: routePath(base, lang, 'profile'),
     languagePath: routePath(base, lang === 'ru' ? 'en' : 'ru', view, slug),
     alternates: ['en', 'ru'].map(language => ({
       lang: language, url: 'https://rlohaw.ru' + routePath('/me/', language, view === 'work' ? 'case' : view, slug)

@@ -38,7 +38,11 @@ export function renderResume(lang, base) {
     },
   };
   const headingLinks = [
-    ...links.map(link => link.text === (ru ? 'Портфолио' : 'Portfolio') ? { ...link, url: portfolio } : link),
+    ...links.map(link => {
+      if (link.text === (ru ? 'Портфолио' : 'Portfolio')) return { ...link, url: portfolio };
+      if (link.text === (ru ? 'Проекты' : 'Projects')) return { ...link, url: routePath(base, lang, 'projects') };
+      return link;
+    }),
     { text: ru ? 'Скачать PDF' : 'Download PDF', url: pdf, download: true },
   ].map(link => `<a href="${escapeHtml(link.url)}"${link.download ? ' download' : ''}>${escapeHtml(link.text)}</a>`).join('\n');
   const sectionHtml = sections.map(({ heading, entries }) => `<section>

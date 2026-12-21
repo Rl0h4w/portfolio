@@ -32,8 +32,8 @@ function renderDocument(template, page, base) {
       <span class="sign" aria-hidden="true"></span><span>rlohaw</span>
     </a>
     <nav aria-label="${words.navigation}">
+      <a id="projects-nav" class="nav-link" href="${state.projectsPath}"${page.view === 'projects' ? ' aria-current="page"' : ''}>${words.projects}</a>
       <a class="nav-link" href="${routePath(base, page.lang, 'resume')}">${words.resume}</a>
-      <a id="projects-nav" class="nav-link" href="${state.workPath}"${page.view === 'profile' ? '' : ' hidden'}>${words.projects}</a>
       <a id="profile-nav" class="nav-link" href="${state.profilePath}"${page.view === 'profile' ? ' hidden' : ''}>${words.profile} <span aria-hidden="true">↗</span></a>
       <a id="language-nav" class="nav-link" lang="${page.lang === 'ru' ? 'en' : 'ru'}" hreflang="${page.lang === 'ru' ? 'en' : 'ru'}"
         href="${state.languagePath}" aria-label="${page.lang === 'ru' ? 'English version' : 'Русская версия'}">${page.lang === 'ru' ? 'EN' : 'RU'}</a>

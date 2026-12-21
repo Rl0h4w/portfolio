@@ -25,7 +25,7 @@ PORTFOLIO_BASE=/me/ npm run dev
 
 ## Контент и резюме
 
-Избранные кейсы на обоих языках находятся в `src/exhibit/projects.js`, интерактивная сцена и стили — в `src/exhibit/`. Страницы резюме `/me/ru/resume/`, `/me/resume/` и обе версии PDF используют данные из `site/content.mjs` и `site/resume.mjs`.
+Списки проектов `/me/ru/projects/` и `/me/projects/`, галерея и кейсы используют `src/exhibit/projects.js`. Для каждого языка `highlight` содержит краткий итог для списка, `summary` описывает задачу и вклад, `result` показывает результат. Интерактивная сцена и стили находятся в `src/exhibit/`. Страницы резюме `/me/ru/resume/`, `/me/resume/` и обе версии PDF используют данные из `site/content.mjs` и `site/resume.mjs`.
 
 Общий рендерер `src/exhibit/pages.js` формирует страницы для браузера и сборки. Плагин `scripts/prerender-portfolio.mjs` сохраняет готовый HTML для профиля, галереи и кейсов, а также генерирует `sitemap.xml` с каноническими адресами и языковыми версиями. Например, русский кейс DataKnowledge доступен по `/me/ru/case/dataknowledge/`. Старые ссылки с `#/case/` переводятся на соответствующие адреса при открытии.
 
