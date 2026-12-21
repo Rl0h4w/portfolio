@@ -55,9 +55,8 @@ function render(focus) {
   document.body.dataset.palette = state.palette;
   document.querySelector('.signature').href = state.homePath;
   const navWork = document.getElementById('projects-nav');
-  navWork.href = state.projectsPath;
-  if (state.view === 'projects') navWork.setAttribute('aria-current', 'page');
-  else navWork.removeAttribute('aria-current');
+  navWork.hidden = state.view !== 'profile';
+  navWork.href = state.workPath;
   const profileLink = document.getElementById('profile-nav');
   profileLink.hidden = state.view === 'profile';
   profileLink.href = state.profilePath;
@@ -86,21 +85,11 @@ function render(focus) {
     content.innerHTML = state.html;
     content.dataset.path = path;
   }
-  if (currentView === 'projects') {
-    content.querySelectorAll('.project-list a').forEach((link, i) => {
-      const preview = () => optic.select(russianProjects[i].shape);
-      link.addEventListener('pointerenter', preview);
-      link.addEventListener('focus', preview);
-    });
-  }
-  window.scrollTo(0, history.state?.scrollY ?? 0);
+  window.scrollTo(0, 0);
   if (focus) document.querySelector('h1').focus({ preventScroll: true });
 }
 
 function navigate(url) {
-  if (currentView === 'projects') {
-    history.replaceState({ scrollY: window.scrollY }, '', location.href);
-  }
   history.pushState(null, '', url);
   render(true);
 }

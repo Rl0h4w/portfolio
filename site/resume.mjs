@@ -5,7 +5,7 @@ export function resumeData(lang) {
   const t = copy[lang];
   const ru = lang === 'ru';
   const [bank, lab] = t.jobs;
-  const bankProjects = ['commercial-copilot', 'text-to-segments', 'recommendations', 'context', 'text-to-sql']
+  const bankProjects = ['commercial-copilot', 'text-to-sql', 'context']
     .map(id => t.projects.find(project => project.id === id));
   const restoration = t.projects.find(project => project.id === 'restoration');
 
@@ -16,7 +16,7 @@ export function resumeData(lang) {
         {
           title: `${bank.org} · ${bank.role}`,
           date: bank.period,
-          bullets: [...bankProjects.map(project => project.resume ?? project.summary), ...bank.systems],
+          bullets: [...bankProjects.map(project => project.resume), ...bank.systems],
         },
         {
           title: `${lab.org} · ${lab.role}`,
@@ -51,7 +51,6 @@ export function resumeData(lang) {
     links: [
       { text: email, url: `mailto:${email}` },
       { text: ru ? 'Портфолио' : 'Portfolio', url: ru ? new URL('ru/', siteUrl).href : siteUrl },
-      { text: ru ? 'Проекты' : 'Projects', url: new URL(ru ? 'ru/projects/' : 'projects/', siteUrl).href },
       { text: 'GitHub', url: github },
       { text: 'Telegram', url: telegram },
       { text: 'TenChat', url: tenchat },
